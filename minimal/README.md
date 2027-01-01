@@ -1,0 +1,93 @@
+# Minimal Zsh Prompt
+
+A lightweight, customizable Zsh prompt included as an alternative to the default Kali-inspired style in **Kali-Style-ZSH**.
+
+The active prompt changes with your current directory:
+
+- In your home directory: `matin@compiuter >` (the label is configurable).
+- In another directory: `~/Projects >` or `/home/matin/Projects >`.
+
+The path is blue and bold by default, and the `>` symbol is green and bold. Autosuggestions are optional and disabled by default.
+
+## Install
+
+Run these commands from the root of the cloned repository:
+
+```bash
+# Keep a copy of your current configuration, if it exists.
+[ ! -f ~/.zshrc ] || cp -p ~/.zshrc ~/.zshrc.backup-before-minimal
+
+# Install the minimal profile.
+cp minimal/.zshrc ~/.zshrc
+
+# Start a fresh Zsh session.
+exec zsh
+```
+
+This is a manual profile switch. It does not run the Kali profile installer.
+
+## Customize
+
+Edit the active configuration:
+
+```bash
+nano ~/.zshrc
+```
+
+Change the settings near the top of the file:
+
+```zsh
+ZSH_PROMPT_LABEL='%n@%m'
+ZSH_PATH_COLOR=blue
+ZSH_ARROW_COLOR=green
+ZSH_PATH_MODE=short
+ZSH_AUTOSUGGEST_ENABLED=0
+```
+
+| Setting | What it changes | Examples |
+|---|---|---|
+| `ZSH_PROMPT_LABEL` | Text shown in the home directory | `matin`, `JARVICE`, `%n@%m` |
+| `ZSH_PATH_COLOR` | Path/label color | `blue`, `cyan`, `green`, `39` |
+| `ZSH_ARROW_COLOR` | `>` color | `green`, `yellow`, `46` |
+| `ZSH_PATH_MODE` | Path outside the home directory | `short` or `full` |
+| `ZSH_AUTOSUGGEST_ENABLED` | Suggestions from command history | `0` off, `1` on |
+
+The path and arrow are both bold. To show the complete absolute path, set `ZSH_PATH_MODE=full`. To show a shorter path such as `~/Projects`, use `short`.
+
+After editing, reload the configuration:
+
+```bash
+source ~/.zshrc
+```
+
+## Enable autosuggestions
+
+Set:
+
+```zsh
+ZSH_AUTOSUGGEST_ENABLED=1
+```
+
+The `zsh-autosuggestions` plugin must already be installed. This profile does not install packages automatically. Set the value back to `0` to disable it, then reload Zsh.
+
+## Switch back to the Kali prompt
+
+From the repository root, run:
+
+```bash
+./install.sh
+exec zsh
+```
+
+The installer may ask before replacing the active configuration. Keep your manual backup if you want to return to the minimal profile later:
+
+```bash
+cp ~/.zshrc.backup-before-minimal ~/.zshrc
+exec zsh
+```
+
+## Notes
+
+- This profile changes only the current user's `~/.zshrc`.
+- Back up any existing configuration before switching profiles.
+- The Kali profile remains in the repository root `.zshrc`; this profile is separate.

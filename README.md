@@ -1,19 +1,20 @@
 # Kali-Style-ZSH
 
-A Kali Linux-inspired Zsh configuration for Linux systems.
+A Kali Linux-inspired Zsh configuration for Linux systems, now with an optional minimal prompt profile.
 
-Kali-Style-ZSH provides a clean, colorful, two-line terminal prompt and useful shell customizations without installing Kali Linux or changing your operating system.
+Kali-Style-ZSH provides customizable terminal appearance and useful shell customizations without installing Kali Linux or changing your operating system.
 
 > **Note:** This project only customizes your Zsh shell. It does not install Kali Linux or replace your Linux distribution.
 
 ## Features
 
 - Two-line terminal prompt inspired by Kali Linux.
-- Displays username, hostname, and current directory.
-- Useful aliases such as `ll` and `la`.
-- Configured command history.
-- Optional support for Zsh autosuggestions and syntax highlighting.
-- Automatic backup of the existing `.zshrc`.
+- Optional minimal prompt with a single-line layout.
+- Switch between Kali and Minimal prompt styles.
+- Minimal prompt supports a custom home label, path display, colors, and bold text.
+- Optional support for Zsh autosuggestions and syntax highlighting in the Kali profile.
+- Configured command history and useful aliases.
+- Automatic backup of the existing `.zshrc` when using the Kali installer.
 - Uninstaller to restore the previous configuration.
 - No root privileges required.
 
@@ -30,7 +31,7 @@ Kali-Style-ZSH provides a clean, colorful, two-line terminal prompt and useful s
 
 The installer does not automatically install missing dependencies.
 
-## Installation
+## Installation — Kali Profile
 
 ### 1. Clone the repository
 
@@ -70,7 +71,37 @@ chmod +x install.sh uninstall.sh
 exec zsh
 ```
 
-Your new configuration should now be active.
+The Kali-inspired configuration should now be active.
+
+## Choose Your Prompt Style
+
+Kali-Style-ZSH includes two separate prompt styles. **Changing the active profile changes the appearance of your terminal prompt**; it does not change your Linux distribution or terminal emulator.
+
+| Profile | Appearance | Configuration |
+|---|---|---|
+| Kali | Two-line Kali-inspired prompt | Repository root `.zshrc` |
+| Minimal | Bold single-line prompt with a customizable label/path | `minimal/.zshrc` |
+
+### Use the Minimal Profile
+
+The Minimal profile is separate from the main Kali installer. From the repository root, run:
+
+```bash
+[ ! -f ~/.zshrc ] || cp -p ~/.zshrc ~/.zshrc.backup-before-minimal
+cp minimal/.zshrc ~/.zshrc
+exec zsh
+```
+
+Read [`minimal/README.md`](minimal/README.md) for the short setup and customization guide. It explains how to change the displayed text, colors, path style, and optional autosuggestions.
+
+To switch back to the Kali profile, run the main installer from the repository root:
+
+```bash
+./install.sh
+exec zsh
+```
+
+The installer may ask for confirmation before replacing the active `.zshrc`. Keep your manual backup if you want to return to the Minimal profile.
 
 ## Project Structure
 
@@ -79,23 +110,34 @@ Kali-Style-ZSH/
 ├── .zshrc
 ├── install.sh
 ├── uninstall.sh
+├── minimal/
+│   ├── .zshrc
+│   └── README.md
 ├── assets/
 │   └── prompt-preview.svg
+├── screenshots/
+├── tests/
+├── docs/
+│   └── Zsh_Prompt_Guide_FA.pdf
+├── CHANGELOG.md
 ├── README.md
 └── LICENSE
 ```
 
 | File | Description |
 |---|---|
-| `.zshrc` | Main Zsh configuration |
-| `install.sh` | Installs the configuration and creates a backup |
-| `uninstall.sh` | Removes the configuration and restores the previous one |
+| `.zshrc` | Main Kali-inspired Zsh configuration |
+| `install.sh` | Installs the Kali profile and creates a backup |
+| `uninstall.sh` | Removes the Kali profile and restores the previous one |
+| `minimal/.zshrc` | Optional minimal prompt configuration |
+| `minimal/README.md` | Minimal profile installation and customization guide |
+| `docs/Zsh_Prompt_Guide_FA.pdf` | Persian user guide |
 | `assets/prompt-preview.svg` | Terminal prompt preview |
 | `LICENSE` | MIT License |
 
 ## Backup and Restoration
 
-Before installing the new configuration, the installer creates a backup of the existing `.zshrc`.
+Before installing the Kali profile, the installer creates a backup of the existing `.zshrc`.
 
 Backups are stored in:
 
@@ -103,13 +145,13 @@ Backups are stored in:
 ${XDG_STATE_HOME:-$HOME/.local/state}/kali-style-zsh/backups/
 ```
 
-To remove the configuration and restore your previous one, run:
+To remove the Kali configuration and restore your previous one, run:
 
 ```bash
 ./uninstall.sh
 ```
 
-You can also create a manual backup before installation:
+You can also create a manual backup before changing profiles:
 
 ```bash
 cp -p ~/.zshrc ~/.zshrc.manual-backup
@@ -117,22 +159,23 @@ cp -p ~/.zshrc ~/.zshrc.manual-backup
 
 ## Configuration
 
-The main configuration is stored in `.zshrc`.
+The main Kali configuration is stored in `.zshrc`. The optional Minimal profile has its own configuration at `minimal/.zshrc`.
 
-You can edit this file to customize:
+You can customize the active file to change:
 
-- Prompt appearance
+- Prompt appearance and displayed text
+- Prompt colors
 - Aliases
 - Command history
 - Shell options
 - Optional plugins
 
-The following plugins are supported optionally:
+The following plugins are supported optionally by the Kali profile:
 
 - `zsh-autosuggestions`
 - `zsh-syntax-highlighting`
 
-The basic configuration does not depend on these plugins.
+The basic configurations do not depend on these plugins. The Minimal profile's autosuggestions are disabled by default and can be enabled in its settings after the plugin is installed.
 
 For users looking for a full Zsh framework, see [Oh My Zsh](https://github.com/ohmyzsh/ohmyzsh). It is a separate project and is not required by Kali-Style-ZSH.
 
@@ -154,8 +197,8 @@ Kali-Style-ZSH is designed to modify only the user's shell configuration.
 - Does not modify system-wide configuration.
 - Does not automatically install packages.
 - Does not download or execute remote scripts during installation.
-- Creates a backup before replacing the existing configuration.
-- Includes an uninstaller for restoration.
+- The Kali installer creates a backup before replacing the existing configuration.
+- Includes an uninstaller for restoring the previous configuration.
 
 Always review shell scripts before executing them.
 
