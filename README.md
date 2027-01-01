@@ -94,9 +94,6 @@ To propose a new style, include its configuration, a concise README, setup and r
 Licensed under the MIT License. See [LICENSE](LICENSE).
 
 ## Author
-
-**Matin Kalanigha**
-
 - [GitHub](https://github.com/matinkalanigha-pixel)
 - [ZSH-Style repository](https://github.com/matinkalanigha-pixel/zsh-style)
 
