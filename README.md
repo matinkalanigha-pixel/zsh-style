@@ -2,7 +2,7 @@
 
 **Choose a prompt. Make it yours.**
 
-A collection of customizable Zsh prompt styles for Linux and other systems that support Zsh.
+A collection of customizable Zsh prompt styles, designed primarily for Linux. Compatibility varies by profile and platform.
 
 ZSH-Style changes your shell prompt and selected user-level Zsh settings. It does not install Kali Linux, replace your operating system, or require root privileges.
 
@@ -36,8 +36,11 @@ exec zsh
 **Minimal Style**
 
 ```bash
-[ ! -f ~/.zshrc ] || cp -p ~/.zshrc ~/.zshrc.backup-before-minimal
-cp minimal/.zshrc ~/.zshrc
+if [ ! -e "$HOME/.zshrc" ] || cp -p "$HOME/.zshrc" "$HOME/.zshrc.backup-before-minimal"; then
+  cp minimal/.zshrc "$HOME/.zshrc"
+else
+  printf 'Backup failed; Minimal Style was not installed.\n' >&2
+fi
 exec zsh
 ```
 
@@ -66,7 +69,9 @@ zsh-style/
 │   └── screenshots/
 ├── minimal/
 │   ├── .zshrc
-│   └── README.md
+│   ├── README.md
+│   └── assets/
+│       └── prompt-preview.svg
 ├── docs/
 │   └── Zsh_Prompt_Guide_FA.pdf
 ├── CHANGELOG.md
@@ -81,7 +86,7 @@ zsh-style/
 - The Kali installer backs up the existing `~/.zshrc` before replacing it.
 - The Minimal profile instructions ask you to make a manual backup.
 - Always review shell configuration and installation scripts before running them.
-- Compatibility has not been independently verified on every Linux distribution and release.
+- The Kali profile expects Linux/GNU-style command options; macOS and BSD users may need to adapt it.
 
 ## Contributing
 

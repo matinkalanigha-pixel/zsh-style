@@ -2,6 +2,10 @@
 
 A lightweight, customizable, single-line Zsh prompt included in **ZSH-Style**.
 
+## Preview
+
+![Minimal Zsh prompt preview](assets/prompt-preview.svg)
+
 The prompt changes with your current directory:
 
 - In your home directory: `username@hostname >` (the label is configurable).
@@ -10,23 +14,24 @@ The prompt changes with your current directory:
 The username and hostname are expanded dynamically by Zsh; no personal account or machine name is hardcoded in this profile.
 
 The path is blue and bold by default, and the `>` symbol is green and bold. Autosuggestions are optional and disabled by default.
+`ZSH_PATH_MODE=full` displays an absolute path outside your home directory; the configured label remains visible in the home directory.
 
 ## Install
 
 Run these commands from the root of the cloned repository:
 
 ```bash
-# Keep a copy of your current configuration, if it exists.
-[ ! -f ~/.zshrc ] || cp -p ~/.zshrc ~/.zshrc.backup-before-minimal
-
-# Install the Minimal profile.
-cp minimal/.zshrc ~/.zshrc
+if [ ! -e "$HOME/.zshrc" ] || cp -p "$HOME/.zshrc" "$HOME/.zshrc.backup-before-minimal"; then
+  cp minimal/.zshrc "$HOME/.zshrc"
+else
+  printf 'Backup failed; Minimal Style was not installed.\n' >&2
+fi
 
 # Start a fresh Zsh session.
 exec zsh
 ```
 
-This is a manual profile switch. It does not run the Kali profile installer.
+The profile is copied only if the existing configuration was backed up successfully. This is a manual profile switch; it does not run the Kali profile installer.
 
 ## Customize
 

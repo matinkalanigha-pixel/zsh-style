@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added a Minimal prompt preview, guarded profile installation against backup failures, and clarified Kali platform requirements.
 - Renamed the project to ZSH-Style and documented it as a collection of prompt styles.
 - Organized the Kali profile under `kali/` with its own configuration, installer, uninstaller, guide, preview, and test.
 - Kept the Minimal profile under `minimal/` with its independent guide.
