@@ -10,9 +10,11 @@ This profile changes the appearance of your Zsh prompt. It does not install Kali
 
 ## Requirements
 
-- Linux or another Unix-like system with Zsh
+- Linux with Zsh
 - Bash
 - Git (for cloning this repository)
+
+The profile uses GNU-style command options. Other Unix-like systems may require adapting its aliases and install scripts.
 
 Optional plugins are detected when already installed:
 
