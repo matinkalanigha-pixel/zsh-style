@@ -1,90 +1,39 @@
-# Kali-Style-ZSH
+# ZSH-Style
 
-A Kali Linux-inspired Zsh configuration for Linux systems, now with an optional minimal prompt profile.
+**Choose a prompt. Make it yours.**
 
-Kali-Style-ZSH provides customizable terminal appearance and useful shell customizations without installing Kali Linux or changing your operating system.
+A collection of customizable Zsh prompt styles for Linux and other systems that support Zsh.
 
-> **Note:** This project only customizes your Zsh shell. It does not install Kali Linux or replace your Linux distribution.
+ZSH-Style changes your shell prompt and selected user-level Zsh settings. It does not install Kali Linux, replace your operating system, or require root privileges.
 
-## Features
+## Choose your style
 
-- Two-line terminal prompt inspired by Kali Linux.
-- Optional minimal prompt with a single-line layout.
-- Switch between Kali and Minimal prompt styles.
-- Minimal prompt supports a custom home label, path display, colors, and bold text.
-- Optional support for Zsh autosuggestions and syntax highlighting in the Kali profile.
-- Configured command history and useful aliases.
-- Automatic backup of the existing `.zshrc` when using the Kali installer.
-- Uninstaller to restore the previous configuration.
-- No root privileges required.
+| Style | Look and feel | Guide | Configuration |
+|---|---|---|---|
+| **Kali Style** | A colorful, two-line prompt inspired by Kali Linux, with optional autosuggestions and syntax highlighting | [Explore Kali Style →](kali/README.md) | [`kali/.zshrc`](kali/.zshrc) |
+| **Minimal Style** | A clean, bold, single-line prompt with a customizable label, path, and colors | [Explore Minimal Style →](minimal/README.md) | [`minimal/.zshrc`](minimal/.zshrc) |
 
-## Preview
+**Changing styles changes the appearance of your terminal prompt.** It does not change your terminal emulator or Linux distribution.
 
-![Kali-Style-ZSH Terminal Preview](assets/prompt-preview.svg)
+## Quick start
 
-## Requirements
-
-- Linux
-- Zsh
-- Bash
-- Git
-
-The installer does not automatically install missing dependencies.
-
-## Installation — Kali Profile
-
-### 1. Clone the repository
+Clone the repository:
 
 ```bash
-git clone https://github.com/matinkalanigha-pixel/Kali-Style-ZSH.git
+git clone https://github.com/matinkalanigha-pixel/zsh-style.git
+cd zsh-style
 ```
 
-### 2. Enter the project directory
+Choose one profile:
+
+**Kali Style**
 
 ```bash
-cd Kali-Style-ZSH
-```
-
-### 3. Check dependencies
-
-```bash
-zsh --version
-bash --version
-git --version
-```
-
-### 4. Make the scripts executable
-
-```bash
-chmod +x install.sh uninstall.sh
-```
-
-### 5. Run the installer
-
-```bash
-./install.sh
-```
-
-### 6. Start Zsh
-
-```bash
+bash kali/install.sh
 exec zsh
 ```
 
-The Kali-inspired configuration should now be active.
-
-## Choose Your Prompt Style
-
-Kali-Style-ZSH includes two separate prompt styles. **Changing the active profile changes the appearance of your terminal prompt**; it does not change your Linux distribution or terminal emulator.
-
-| Profile | Appearance | Configuration |
-|---|---|---|
-| Kali | Two-line Kali-inspired prompt | Repository root `.zshrc` |
-| Minimal | Bold single-line prompt with a customizable label/path | `minimal/.zshrc` |
-
-### Use the Minimal Profile
-
-The Minimal profile is separate from the main Kali installer. From the repository root, run:
+**Minimal Style**
 
 ```bash
 [ ! -f ~/.zshrc ] || cp -p ~/.zshrc ~/.zshrc.backup-before-minimal
@@ -92,187 +41,65 @@ cp minimal/.zshrc ~/.zshrc
 exec zsh
 ```
 
-Read [`minimal/README.md`](minimal/README.md) for the short setup and customization guide. It explains how to change the displayed text, colors, path style, and optional autosuggestions.
+Read the style-specific guide before installing or switching profiles. Keep a backup of any personal Zsh configuration.
 
-To switch back to the Kali profile, run the main installer from the repository root:
+## Guides and resources
 
-```bash
-./install.sh
-exec zsh
-```
+- [Kali Style guide](kali/README.md)
+- [Minimal Style guide](minimal/README.md)
+- [Persian Zsh prompt guide (PDF)](docs/Zsh_Prompt_Guide_FA.pdf)
+- [Changelog](CHANGELOG.md)
 
-The installer may ask for confirmation before replacing the active `.zshrc`. Keep your manual backup if you want to return to the Minimal profile.
-
-## Project Structure
+## Project structure
 
 ```text
-Kali-Style-ZSH/
-├── .zshrc
-├── install.sh
-├── uninstall.sh
+zsh-style/
+├── kali/
+│   ├── .zshrc
+│   ├── install.sh
+│   ├── uninstall.sh
+│   ├── README.md
+│   ├── assets/
+│   │   └── prompt-preview.svg
+│   ├── tests/
+│   │   └── test_installer_cleanup.sh
+│   └── screenshots/
 ├── minimal/
 │   ├── .zshrc
 │   └── README.md
-├── assets/
-│   └── prompt-preview.svg
-├── screenshots/
-├── tests/
 ├── docs/
 │   └── Zsh_Prompt_Guide_FA.pdf
 ├── CHANGELOG.md
-├── README.md
-└── LICENSE
+├── LICENSE
+└── README.md
 ```
 
-| File | Description |
-|---|---|
-| `.zshrc` | Main Kali-inspired Zsh configuration |
-| `install.sh` | Installs the Kali profile and creates a backup |
-| `uninstall.sh` | Removes the Kali profile and restores the previous one |
-| `minimal/.zshrc` | Optional minimal prompt configuration |
-| `minimal/README.md` | Minimal profile installation and customization guide |
-| `docs/Zsh_Prompt_Guide_FA.pdf` | Persian user guide |
-| `assets/prompt-preview.svg` | Terminal prompt preview |
-| `LICENSE` | MIT License |
+## Compatibility and safety
 
-## Backup and Restoration
-
-Before installing the Kali profile, the installer creates a backup of the existing `.zshrc`.
-
-Backups are stored in:
-
-```text
-${XDG_STATE_HOME:-$HOME/.local/state}/kali-style-zsh/backups/
-```
-
-To remove the Kali configuration and restore your previous one, run:
-
-```bash
-./uninstall.sh
-```
-
-You can also create a manual backup before changing profiles:
-
-```bash
-cp -p ~/.zshrc ~/.zshrc.manual-backup
-```
-
-## Configuration
-
-The main Kali configuration is stored in `.zshrc`. The optional Minimal profile has its own configuration at `minimal/.zshrc`.
-
-You can customize the active file to change:
-
-- Prompt appearance and displayed text
-- Prompt colors
-- Aliases
-- Command history
-- Shell options
-- Optional plugins
-
-The following plugins are supported optionally by the Kali profile:
-
-- `zsh-autosuggestions`
-- `zsh-syntax-highlighting`
-
-The basic configurations do not depend on these plugins. The Minimal profile's autosuggestions are disabled by default and can be enabled in its settings after the plugin is installed.
-
-For users looking for a full Zsh framework, see [Oh My Zsh](https://github.com/ohmyzsh/ohmyzsh). It is a separate project and is not required by Kali-Style-ZSH.
-
-## Linux Distribution Compatibility
-
-Kali-Style-ZSH is designed to work across Linux distributions that support Zsh.
-
-The core configuration is generally distribution-independent. However, installation steps, available packages, file paths, or certain configuration details may need adjustments depending on the distribution.
-
-Although the project is designed to work across Linux distributions, compatibility has not been independently verified on every distribution or release.
-
-If you successfully use the project on a distribution that has not been tested, compatibility reports and contributions are welcome.
-
-## Security and Scope
-
-Kali-Style-ZSH is designed to modify only the user's shell configuration.
-
-- Does not require root privileges.
-- Does not modify system-wide configuration.
-- Does not automatically install packages.
-- Does not download or execute remote scripts during installation.
-- The Kali installer creates a backup before replacing the existing configuration.
-- Includes an uninstaller for restoring the previous configuration.
-
-Always review shell scripts before executing them.
-
-## Testing and Project Status
-
-The installation and restoration workflow includes simulated testing in a temporary home directory.
-
-These tests cover backup creation, cancellation, and restoration behavior.
-
-However, compatibility across all Linux distributions and releases has not been fully verified.
-
-## Troubleshooting
-
-### Zsh is not installed
-
-Install Zsh using your distribution's package manager, then run the installer again.
-
-### Permission denied
-
-Run:
-
-```bash
-chmod +x install.sh uninstall.sh
-```
-
-### Configuration changes are not visible
-
-Start a new Zsh session:
-
-```bash
-exec zsh
-```
-
-### Optional plugins are missing
-
-Optional plugins are not required for the basic configuration. Install them separately if you want their additional features.
+- Requires Zsh; the Kali installer also uses Bash.
+- Optional plugins are not installed automatically.
+- The Kali installer backs up the existing `~/.zshrc` before replacing it.
+- The Minimal profile instructions ask you to make a manual backup.
+- Always review shell configuration and installation scripts before running them.
+- Compatibility has not been independently verified on every Linux distribution and release.
 
 ## Contributing
 
-Contributions, bug reports, and compatibility reports are welcome.
+Bug reports, compatibility reports, documentation improvements, and new prompt styles are welcome.
 
-1. Fork the repository.
-2. Create a new branch.
-3. Make your changes.
-4. Test your changes.
-5. Submit a Pull Request.
-
-Example:
-
-```bash
-git checkout -b feature/your-feature
-```
-
-When reporting compatibility issues, include your Linux distribution and version.
+To propose a new style, include its configuration, a concise README, setup and removal instructions, and a preview when possible.
 
 ## License
 
-This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
-
-## Attribution
-
-If you use, modify, or redistribute significant parts of this project, please preserve the original copyright and license notices.
-
-Repository: https://github.com/matinkalanigha-pixel/Kali-Style-ZSH
-
-Credits and attribution are appreciated.
+Licensed under the MIT License. See [LICENSE](LICENSE).
 
 ## Author
 
 **Matin Kalanigha**
 
-- GitHub: https://github.com/matinkalanigha-pixel
-- Repository: https://github.com/matinkalanigha-pixel/Kali-Style-ZSH
+- [GitHub](https://github.com/matinkalanigha-pixel)
+- [ZSH-Style repository](https://github.com/matinkalanigha-pixel/zsh-style)
 
 ---
 
-Kali-Style-ZSH is an independent community project and is not affiliated with or endorsed by Offensive Security or the Kali Linux project.
+ZSH-Style is an independent community project. The Kali-inspired profile is not affiliated with or endorsed by Offensive Security or the Kali Linux project.

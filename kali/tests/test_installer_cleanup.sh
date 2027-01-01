@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-ROOT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+KALI_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 TEMP_ROOT="$(mktemp -d)"
 trap 'rm -rf -- "$TEMP_ROOT"' EXIT
 HOME_DIR="$TEMP_ROOT/home"
@@ -18,7 +18,7 @@ exit 73
 STUB
 chmod +x "$BIN_DIR/zsh" "$BIN_DIR/cp"
 
-if HOME="$HOME_DIR" PATH="$BIN_DIR:$PATH" bash "$ROOT_DIR/install.sh" >/dev/null 2>&1; then
+if HOME="$HOME_DIR" PATH="$BIN_DIR:$PATH" bash "$KALI_DIR/install.sh" >/dev/null 2>&1; then
     echo "Expected the simulated copy failure, but installer succeeded." >&2
     exit 1
 fi
@@ -26,8 +26,8 @@ fi
 shopt -s nullglob
 leftovers=("$HOME_DIR"/.zshrc.kali-style.*)
 if ((${#leftovers[@]})); then
-    printf 'Temporary installer files were left behind:\n' >&2
-    printf '  %s\n' "${leftovers[@]}" >&2
+    printf 'Temporary installer files were left behind:\\n' >&2
+    printf '  %s\\n' "${leftovers[@]}" >&2
     exit 1
 fi
-echo "Installer temporary-file cleanup test passed."
+echo "Kali installer temporary-file cleanup test passed."
