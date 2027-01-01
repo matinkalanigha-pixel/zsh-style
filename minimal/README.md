@@ -1,8 +1,8 @@
-# Minimal Zsh Prompt
+# Minimal Style
 
-A lightweight, customizable Zsh prompt included as an alternative to the default Kali-inspired style in **Kali-Style-ZSH**.
+A lightweight, customizable, single-line Zsh prompt included in **ZSH-Style**.
 
-The active prompt changes with your current directory:
+The prompt changes with your current directory:
 
 - In your home directory: `matin@compiuter >` (the label is configurable).
 - In another directory: `~/Projects >` or `/home/matin/Projects >`.
@@ -17,7 +17,7 @@ Run these commands from the root of the cloned repository:
 # Keep a copy of your current configuration, if it exists.
 [ ! -f ~/.zshrc ] || cp -p ~/.zshrc ~/.zshrc.backup-before-minimal
 
-# Install the minimal profile.
+# Install the Minimal profile.
 cp minimal/.zshrc ~/.zshrc
 
 # Start a fresh Zsh session.
@@ -70,16 +70,16 @@ ZSH_AUTOSUGGEST_ENABLED=1
 
 The `zsh-autosuggestions` plugin must already be installed. This profile does not install packages automatically. Set the value back to `0` to disable it, then reload Zsh.
 
-## Switch back to the Kali prompt
+## Switch to Kali Style
 
 From the repository root, run:
 
 ```bash
-./install.sh
+bash kali/install.sh
 exec zsh
 ```
 
-The installer may ask before replacing the active configuration. Keep your manual backup if you want to return to the minimal profile later:
+The installer backs up an existing configuration before replacing it. Keep your manual backup if you want to return to the Minimal profile later:
 
 ```bash
 cp ~/.zshrc.backup-before-minimal ~/.zshrc
@@ -90,4 +90,5 @@ exec zsh
 
 - This profile changes only the current user's `~/.zshrc`.
 - Back up any existing configuration before switching profiles.
-- The Kali profile remains in the repository root `.zshrc`; this profile is separate.
+- The Kali profile is separate and documented in [`kali/README.md`](../kali/README.md).
+- Return to the [ZSH-Style selector](../README.md) to explore the available styles.

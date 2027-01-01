@@ -1,4 +1,4 @@
-# Kali-Style-ZSH
+# ZSH-Style — Kali profile
 # A lightweight, reversible Zsh configuration inspired by Kali Linux.
 # Optional plugins are loaded only when already installed.
 
