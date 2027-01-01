@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Added an optional Minimal prompt profile alongside the Kali-inspired configuration.
+- Added a dedicated Minimal profile README with installation and customization instructions.
+- Documented profile switching, prompt labels, path modes, colors, and optional autosuggestions.
+- Added the Persian Zsh prompt guide under `docs/`.
+
 ## 0.1.1
 
 - Expanded README with Linux distribution compatibility targets and requirements.
