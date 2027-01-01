@@ -7,7 +7,6 @@
 - Organized the Kali profile under `kali/` with its own configuration, installer, uninstaller, guide, preview, and test.
 - Kept the Minimal profile under `minimal/` with its independent guide.
 - Added a root README style selector with links to each profile.
-- Preserved the Persian Zsh prompt guide under `docs/`.
 
 ## 0.1.1
 

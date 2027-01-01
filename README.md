@@ -50,7 +50,6 @@ Read the style-specific guide before installing or switching profiles. Keep a ba
 
 - [Kali Style guide](kali/README.md)
 - [Minimal Style guide](minimal/README.md)
-- [Persian Zsh prompt guide (PDF)](docs/Zsh_Prompt_Guide_FA.pdf)
 - [Changelog](CHANGELOG.md)
 
 ## Project structure
@@ -72,8 +71,6 @@ zsh-style/
 │   ├── README.md
 │   └── assets/
 │       └── prompt-preview.svg
-├── docs/
-│   └── Zsh_Prompt_Guide_FA.pdf
 ├── CHANGELOG.md
 ├── LICENSE
 └── README.md
