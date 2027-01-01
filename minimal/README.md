@@ -4,8 +4,10 @@ A lightweight, customizable, single-line Zsh prompt included in **ZSH-Style**.
 
 The prompt changes with your current directory:
 
-- In your home directory: `matin@compiuter >` (the label is configurable).
-- In another directory: `~/Projects >` or `/home/matin/Projects >`.
+- In your home directory: `username@hostname >` (the label is configurable).
+- In another directory: `~/Projects >`.
+
+The username and hostname are expanded dynamically by Zsh; no personal account or machine name is hardcoded in this profile.
 
 The path is blue and bold by default, and the `>` symbol is green and bold. Autosuggestions are optional and disabled by default.
 
@@ -46,7 +48,7 @@ ZSH_AUTOSUGGEST_ENABLED=0
 
 | Setting | What it changes | Examples |
 |---|---|---|
-| `ZSH_PROMPT_LABEL` | Text shown in the home directory | `matin`, `JARVICE`, `%n@%m` |
+| `ZSH_PROMPT_LABEL` | Text shown in the home directory | `%n@%m`, `dev-shell` |
 | `ZSH_PATH_COLOR` | Path/label color | `blue`, `cyan`, `green`, `39` |
 | `ZSH_ARROW_COLOR` | `>` color | `green`, `yellow`, `46` |
 | `ZSH_PATH_MODE` | Path outside the home directory | `short` or `full` |

@@ -1,5 +1,5 @@
 # Minimal Zsh Prompt
-# Optional alternative profile for Kali-Style-ZSH.
+# Optional alternative profile for ZSH-Style.
 # This file is intended to be copied to ~/.zshrc after making a backup.
 
 # --------------------------------------------------
@@ -7,7 +7,7 @@
 # --------------------------------------------------
 
 # Text shown when you are in your home directory.
-# Examples: 'matin', 'JARVICE', or '%n@%m' (username@hostname).
+# Examples: 'dev-shell' or '%n@%m' (username@hostname).
 ZSH_PROMPT_LABEL='%n@%m'
 
 # Prompt colors: black, red, green, yellow, blue, magenta, cyan, white,
@@ -15,7 +15,7 @@ ZSH_PROMPT_LABEL='%n@%m'
 ZSH_PATH_COLOR=blue
 ZSH_ARROW_COLOR=green
 
-# Path shown outside HOME: 'short' gives ~/folder; 'full' gives /home/user/folder.
+# Path shown outside HOME: 'short' gives ~/folder; 'full' gives an absolute path.
 ZSH_PATH_MODE=short
 
 # Autosuggestions: 0 = off, 1 = on (requires zsh-autosuggestions to be installed).
